@@ -1,9 +1,37 @@
 {
   "name": "Kandia Abdoulaye",
-  "description": "Je transforme des idees en experiences numeriques claires, utiles et memorables.",
+  "initials": "KA",
+  "role": "Développeur & créateur numérique",
+  "availability": "Disponible pour travailler",
+  "description": "Je transforme des idées en expériences numériques claires, utiles et mémorables.",
+  "about": "Développeur et créateur de solutions numériques, j’aime donner forme aux idées et construire des projets accessibles, performants et adaptés aux besoins réels.",
+  "location": "À compléter",
+  "email": "",
+  "phone": "",
   "github": "https://github.com/kandiaabdoulaye74-afk",
-  "projectOneCategory": "Site vitrine",
-  "projectOneTitle": "Projet Creatif",
-  "projectTwoCategory": "Application mobile",
-  "projectTwoTitle": "Experience Numerique"
+  "linkedin": "",
+  "cvUrl": "",
+  "photo": "",
+  "experience": "2+",
+  "skills": [
+    "Développement web",
+    "Design UI",
+    "Gestion de projet"
+  ],
+  "projects": [
+    {
+      "title": "Projet créatif",
+      "category": "Site vitrine",
+      "description": "Présentez ici le rôle, les technologies et le résultat obtenu.",
+      "link": "",
+      "accent": "#dfe8ef"
+    },
+    {
+      "title": "Expérience numérique",
+      "category": "Application",
+      "description": "Présentez ici votre meilleure réalisation avec des liens vers la démo.",
+      "link": "",
+      "accent": "#e9ded7"
+    }
+  ]
 }

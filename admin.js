@@ -1,23 +1,34 @@
 const ADMIN_PASSWORD = "Admin123";
 
+const defaults = {
+  name: "Kandia Abdoulaye",
+  initials: "KA",
+  role: "Développeur & créateur numérique",
+  availability: "Disponible pour travailler",
+  description: "Je transforme des idées en expériences numériques claires, utiles et mémorables.",
+  about: "Développeur et créateur de solutions numériques, j’aime donner forme aux idées et construire des projets accessibles, performants et adaptés aux besoins réels.",
+  location: "À compléter",
+  experience: "2+",
+  email: "",
+  phone: "",
+  github: "https://github.com/kandiaabdoulaye74-afk",
+  linkedin: "",
+  cvUrl: "",
+  photo: "",
+  skills: ["Développement web", "Design UI", "Gestion de projet"],
+  projects: [
+    { title: "Projet créatif", category: "Site vitrine", description: "Présentez ici le rôle, les technologies et le résultat obtenu.", link: "", accent: "#dfe8ef" },
+    { title: "Expérience numérique", category: "Application", description: "Présentez ici votre meilleure réalisation avec des liens vers la démo.", link: "", accent: "#e9ded7" }
+  ]
+};
+
+let data = structuredClone(defaults);
 const loginCard = document.querySelector("#login-card");
 const adminCard = document.querySelector("#admin-card");
 const passwordInput = document.querySelector("#password");
 const loginNotice = document.querySelector("#login-notice");
 const form = document.querySelector("#portfolio-form");
 const saveNotice = document.querySelector("#save-notice");
-
-const defaults = {
-  name: "Kandia Abdoulaye",
-  description: "Je transforme des idees en experiences numeriques claires, utiles et memorables.",
-  github: "https://github.com/kandiaabdoulaye74-afk",
-  projectOneCategory: "Site vitrine",
-  projectOneTitle: "Projet Creatif",
-  projectTwoCategory: "Application mobile",
-  projectTwoTitle: "Experience Numerique"
-};
-
-let data = { ...defaults };
 
 async function loadData() {
   const stored = localStorage.getItem("portfolioAdminData");
@@ -27,7 +38,6 @@ async function loadData() {
       return;
     } catch (_) {}
   }
-
   try {
     const response = await fetch("portfolio-data.json");
     if (response.ok) data = { ...defaults, ...await response.json() };
@@ -35,9 +45,12 @@ async function loadData() {
 }
 
 function fillForm() {
-  Object.keys(data).forEach((key) => {
+  Object.keys(defaults).forEach((key) => {
     const field = form.elements[key];
-    if (field) field.value = data[key];
+    if (!field) return;
+    if (key === "skills") field.value = (data.skills || []).join(", ");
+    else if (key === "projects") field.value = JSON.stringify(data.projects || [], null, 2);
+    else field.value = data[key] ?? "";
   });
 }
 
@@ -47,7 +60,17 @@ function openAdmin() {
   fillForm();
 }
 
-if (sessionStorage.getItem("portfolioAdminSession") === "active") openAdmin();
+function getFormData() {
+  const formData = new FormData(form);
+  const result = Object.fromEntries(formData.entries());
+  result.skills = result.skills.split(",").map((item) => item.trim()).filter(Boolean);
+  try {
+    result.projects = JSON.parse(result.projects);
+  } catch (_) {
+    throw new Error("Le JSON des projets est invalide.");
+  }
+  return result;
+}
 
 document.querySelector("#login-button").addEventListener("click", () => {
   if (passwordInput.value === ADMIN_PASSWORD) {
@@ -65,22 +88,39 @@ passwordInput.addEventListener("keydown", (event) => {
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
-  const formData = new FormData(form);
-  data = Object.fromEntries(formData.entries());
-  localStorage.setItem("portfolioAdminData", JSON.stringify(data));
-  saveNotice.textContent = "Modifications enregistrées dans ce navigateur.";
+  try {
+    data = getFormData();
+    localStorage.setItem("portfolioAdminData", JSON.stringify(data));
+    saveNotice.style.color = "#43805a";
+    saveNotice.textContent = "Modifications enregistrées dans ce navigateur.";
+  } catch (error) {
+    saveNotice.style.color = "#b04a3d";
+    saveNotice.textContent = error.message;
+  }
 });
 
 document.querySelector("#download-button").addEventListener("click", () => {
-  const formData = new FormData(form);
-  const exportData = Object.fromEntries(formData.entries());
-  const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: "application/json" });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = "portfolio-data.json";
-  link.click();
-  URL.revokeObjectURL(url);
+  try {
+    const exportData = getFormData();
+    const blob = new Blob([JSON.stringify(exportData, null, 2) + "\n"], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "portfolio-data.json";
+    link.click();
+    URL.revokeObjectURL(url);
+  } catch (error) {
+    saveNotice.style.color = "#b04a3d";
+    saveNotice.textContent = error.message;
+  }
+});
+
+document.querySelector("#reset-button").addEventListener("click", () => {
+  if (!confirm("Réinitialiser toutes les informations locales ?")) return;
+  localStorage.removeItem("portfolioAdminData");
+  data = structuredClone(defaults);
+  fillForm();
+  saveNotice.textContent = "Les valeurs locales ont été réinitialisées.";
 });
 
 document.querySelector("#logout-button").addEventListener("click", () => {
@@ -90,4 +130,9 @@ document.querySelector("#logout-button").addEventListener("click", () => {
   passwordInput.value = "";
 });
 
-loadData();
+async function init() {
+  await loadData();
+  if (sessionStorage.getItem("portfolioAdminSession") === "active") openAdmin();
+}
+
+init();

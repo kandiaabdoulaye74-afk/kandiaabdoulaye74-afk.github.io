@@ -3,33 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Portfolio de Kandia Abdoulaye - developpeur, creatif et passionne par les projets numeriques."
-    />
+    <meta name="description" content="Portfolio professionnel de Kandia Abdoulaye." />
+    <meta name="theme-color" content="#171a1d" />
     <title>Kandia Abdoulaye | Portfolio</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><circle cx=%2232%22 cy=%2232%22 r=%2230%22 fill=%22%23171a1d%22/><text x=%2232%22 y=%2239%22 text-anchor=%22middle%22 font-size=%2220%22 fill=%22white%22 font-family=%22Arial%22>KA</text></svg>" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2218%22 fill=%22%23171a1d%22/><text x=%2232%22 y=%2241%22 text-anchor=%22middle%22 font-size=%2224%22 fill=%22white%22 font-family=%22Arial%22>KA</text></svg>" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div class="page-glow page-glow-one"></div>
-    <div class="page-glow page-glow-two"></div>
-
     <header class="site-header" id="accueil">
       <nav class="nav container" aria-label="Navigation principale">
-        <a class="brand" href="#accueil" aria-label="Retour a l'accueil">
-          <span class="brand-mark">KA</span>
-          <span class="brand-name">Kandia Abdoulaye</span>
+        <a class="brand" href="#accueil" aria-label="Retour à l'accueil">
+          <span class="brand-mark" data-edit="initials">KA</span>
+          <span class="brand-name" data-edit="name">Kandia Abdoulaye</span>
         </a>
-
-        <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links">
-          <span></span>
-          <span></span>
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Ouvrir le menu">
+          <span></span><span></span>
         </button>
-
         <div class="nav-links" id="nav-links">
-          <a href="#apropos">A propos</a>
-          <a href="#competences">Competences</a>
+          <a href="#apropos">À propos</a>
+          <a href="#competences">Compétences</a>
           <a href="#projets">Projets</a>
           <a class="nav-cta" href="#contact">Me contacter</a>
         </div>
@@ -39,43 +31,34 @@
     <main>
       <section class="hero container" aria-labelledby="hero-title">
         <div class="hero-content reveal">
-          <p class="eyebrow"><span></span> Disponible pour travailler</p>
-          <h1 id="hero-title">
-            Bonjour, je suis<br />
-            <span data-edit="name">Kandia Abdoulaye.</span>
-          </h1>
-          <p class="hero-lead" data-edit="description">
-            Je transforme des idees en experiences numeriques claires,
-            utiles et memorables.
-          </p>
+          <p class="eyebrow"><span></span><span data-edit="availability">Disponible pour travailler</span></p>
+          <h1 id="hero-title">Bonjour, je suis<br /><strong data-edit="name">Kandia Abdoulaye</strong>.</h1>
+          <p class="hero-role" data-edit="role">Développeur & créateur numérique</p>
+          <p class="hero-lead" data-edit="description">Je transforme des idées en expériences numériques claires, utiles et mémorables.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#projets">
-              Voir mes projets
-              <svg viewBox="0 0 20 20" aria-hidden="true">
-                <path d="M4 10h12M11 5l5 5-5 5" />
-              </svg>
-            </a>
-            <a class="button button-secondary" href="#contact">Parlons-en</a>
+            <a class="button button-primary" href="#projets">Voir mes projets <span aria-hidden="true">→</span></a>
+            <a class="button button-secondary" data-edit-link="cvUrl" href="#" target="_blank" rel="noopener">Voir mon CV</a>
+          </div>
+          <div class="hero-meta">
+            <span data-edit="location">Basé en France</span>
+            <a data-edit-link="github" href="https://github.com/" target="_blank" rel="noopener">GitHub ↗</a>
+            <a data-edit-link="linkedin" href="#" target="_blank" rel="noopener">LinkedIn ↗</a>
           </div>
         </div>
 
-        <div class="hero-visual reveal">
+        <div class="hero-visual reveal" aria-label="Portrait professionnel">
           <div class="portrait-card">
-            <div class="portrait-grid"></div>
-            <div class="portrait-avatar" aria-label="Portrait illustre">
-              <div class="avatar-head"></div>
-              <div class="avatar-body"></div>
-            </div>
+            <div class="portrait-orbit orbit-one"></div>
+            <div class="portrait-orbit orbit-two"></div>
+            <img class="portrait-photo" data-edit-src="photo" src="" alt="Portrait" hidden />
+            <div class="portrait-monogram" data-edit="initials">KA</div>
             <div class="floating-card floating-card-top">
               <span class="status-dot"></span>
-              <div>
-                <strong>Creatif</strong>
-                <small>Design & developpement</small>
-              </div>
+              <div><strong data-edit="role">Créatif</strong><small data-edit="location">À distance</small></div>
             </div>
             <div class="floating-card floating-card-bottom">
-              <strong>100%</strong>
-              <span>Motivation</span>
+              <strong data-edit="experience">2+</strong>
+              <span>ans d’expérience</span>
             </div>
           </div>
         </div>
@@ -83,28 +66,15 @@
 
       <section class="about section container" id="apropos" aria-labelledby="about-title">
         <div class="section-heading reveal">
-          <p class="section-kicker">A propos</p>
-          <h2 id="about-title">Curieux par nature,<br />engage par conviction.</h2>
+          <p class="section-kicker">À propos</p>
+          <h2 id="about-title">Curieux par nature,<br />engagé par conviction.</h2>
         </div>
         <div class="about-grid">
-          <p class="about-copy reveal">
-            Developpeur et createur de solutions numeriques, j’aime donner forme
-            aux idees et construire des projets accessibles, performants et
-            adaptes aux besoins reels.
-          </p>
-          <div class="stat-list reveal">
-            <div class="stat">
-              <strong>01</strong>
-              <span>Approche<br />centree utilisateur</span>
-            </div>
-            <div class="stat">
-              <strong>02</strong>
-              <span>Qualite<br />avant rapidite</span>
-            </div>
-            <div class="stat">
-              <strong>03</strong>
-              <span>Apprentissage<br />continu</span>
-            </div>
+          <p class="about-copy reveal" data-edit="about">Développeur et créateur de solutions numériques, j’aime donner forme aux idées et construire des projets accessibles, performants et adaptés aux besoins réels.</p>
+          <div class="about-details reveal">
+            <div><span>Localisation</span><strong data-edit="location">À compléter</strong></div>
+            <div><span>E-mail</span><strong><a data-edit-link="email" data-edit="email" href="mailto:">À compléter</a></strong></div>
+            <div><span>Téléphone</span><strong><a data-edit-link="phone" data-edit="phone" href="tel:">À compléter</a></strong></div>
           </div>
         </div>
       </section>
@@ -112,121 +82,38 @@
       <section class="skills section" id="competences" aria-labelledby="skills-title">
         <div class="container">
           <div class="section-heading reveal">
-            <p class="section-kicker">Competences</p>
+            <p class="section-kicker">Compétences</p>
             <h2 id="skills-title">Ce que je peux apporter.</h2>
           </div>
-          <div class="skill-grid">
-            <article class="skill-card reveal">
-              <span class="skill-number">01</span>
-              <div class="skill-icon">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14" />
-                </svg>
-              </div>
-              <h3>Developpement web</h3>
-              <p>Creation de sites modernes, rapides et adaptes a tous les ecrans.</p>
-            </article>
-            <article class="skill-card reveal">
-              <span class="skill-number">02</span>
-              <div class="skill-icon">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <rect x="3" y="4" width="18" height="16" rx="2" />
-                  <path d="M3 9h18M8 9v11" />
-                </svg>
-              </div>
-              <h3>Design UI</h3>
-              <p>Conception d’interfaces intuitives, coherentes et agreables a utiliser.</p>
-            </article>
-            <article class="skill-card reveal">
-              <span class="skill-number">03</span>
-              <div class="skill-icon">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <circle cx="12" cy="12" r="9" />
-                  <path d="M12 7v5l3 2" />
-                </svg>
-              </div>
-              <h3>Gestion de projet</h3>
-              <p>Organisation, ecoute des besoins et suivi rigoureux pour aller jusqu’au resultat.</p>
-            </article>
-          </div>
+          <div class="skill-grid" id="skill-grid"></div>
         </div>
       </section>
 
       <section class="projects section container" id="projets" aria-labelledby="projects-title">
         <div class="section-heading projects-heading reveal">
-          <div>
-            <p class="section-kicker">Projets</p>
-            <h2 id="projects-title">Une selection recente.</h2>
-          </div>
-          <a class="text-link" href="#contact">Votre projet prochain ? <span>↗</span></a>
+          <div><p class="section-kicker">Projets</p><h2 id="projects-title">Une sélection récente.</h2></div>
+          <a class="text-link" data-edit-link="github" href="#" target="_blank" rel="noopener">Tous mes projets <span>↗</span></a>
         </div>
-
-        <div class="project-grid">
-          <article class="project-card reveal">
-            <div class="project-preview preview-one">
-              <div class="browser-bar"><i></i><i></i><i></i></div>
-              <div class="preview-layout">
-                <div class="preview-copy">
-                  <span></span><strong></strong><strong></strong><b></b>
-                </div>
-                <div class="preview-image"></div>
-              </div>
-            </div>
-            <div class="project-info">
-              <div>
-                <p data-edit="projectOneCategory">Site vitrine</p>
-                <h3 data-edit="projectOneTitle">Projet Creatif</h3>
-              </div>
-              <a href="#contact" aria-label="Demander des informations sur ce projet">↗</a>
-            </div>
-          </article>
-
-          <article class="project-card reveal">
-            <div class="project-preview preview-two">
-              <div class="phone phone-left">
-                <span></span><b></b><b></b><i></i>
-              </div>
-              <div class="phone phone-right">
-                <span></span><b></b><b></b><i></i>
-              </div>
-            </div>
-            <div class="project-info">
-              <div>
-                <p data-edit="projectTwoCategory">Application mobile</p>
-                <h3 data-edit="projectTwoTitle">Experience Numerique</h3>
-              </div>
-              <a href="#contact" aria-label="Demander des informations sur ce projet">↗</a>
-            </div>
-          </article>
-        </div>
+        <div class="project-grid" id="project-grid"></div>
       </section>
 
       <section class="contact section" id="contact" aria-labelledby="contact-title">
         <div class="container contact-inner reveal">
-          <div>
-            <p class="section-kicker">Contact</p>
-            <h2 id="contact-title">Une idee en tete ?<br />Construisons-la ensemble.</h2>
+          <div><p class="section-kicker">Contact</p><h2 id="contact-title">Une idée en tête ?<br />Construisons-la ensemble.</h2></div>
+          <div class="contact-actions">
+            <a class="contact-button" data-edit-link="email" href="mailto:">M’écrire <span>→</span></a>
+            <a class="contact-button contact-button-light" data-edit-link="linkedin" href="#" target="_blank" rel="noopener">LinkedIn <span>↗</span></a>
           </div>
-          <a class="contact-button" data-edit-link="github" href="https://github.com/kandiaabdoulaye74-afk" target="_blank" rel="noopener noreferrer">
-            Voir mon profil GitHub
-            <svg viewBox="0 0 20 20" aria-hidden="true">
-              <path d="M4 10h12M11 5l5 5-5 5" />
-            </svg>
-          </a>
         </div>
       </section>
     </main>
 
     <footer class="footer">
       <div class="container footer-inner">
-        <a class="brand" href="#accueil">
-          <span class="brand-mark">KA</span>
-          <span class="brand-name">Kandia Abdoulaye</span>
-        </a>
-        <p>&copy; <span id="year"></span> Tous droits reserves.</p>
+        <a class="brand" href="#accueil"><span class="brand-mark" data-edit="initials">KA</span><span class="brand-name" data-edit="name">Kandia Abdoulaye</span></a>
+        <p>&copy; <span id="year"></span> · Tous droits réservés.</p>
       </div>
     </footer>
-
     <script src="script.js"></script>
   </body>
 </html>

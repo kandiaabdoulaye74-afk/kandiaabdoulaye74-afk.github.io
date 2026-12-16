@@ -58,7 +58,13 @@
             <div class="field"><label for="phone">Téléphone</label><input id="phone" name="phone" /></div>
             <div class="field"><label for="github">Lien GitHub</label><input id="github" name="github" type="url" /></div>
             <div class="field"><label for="linkedin">Lien LinkedIn</label><input id="linkedin" name="linkedin" type="url" /></div>
-            <div class="field"><label for="cvUrl">Lien vers le CV</label><input id="cvUrl" name="cvUrl" type="url" /><small>Vous pouvez aussi déposer un PDF dans le dépôt, puis saisir <strong>cv.pdf</strong>.</small></div>
+            <div class="field full">
+              <label for="cvFile">Importer mon CV (PDF)</label>
+              <input id="cvFile" type="file" accept="application/pdf,.pdf" />
+              <small id="cv-status">Choisissez un CV PDF (2 Mo maximum), ou collez un lien ci-dessous.</small>
+              <button class="btn-light" id="remove-cv-button" type="button" style="justify-self:start;height:38px;border-radius:100px;padding:0 14px">Retirer le CV importé</button>
+            </div>
+            <div class="field full"><label for="cvUrl">Ou lien vers le CV</label><input id="cvUrl" name="cvUrl" type="url" placeholder="https://… ou cv.pdf" /></div>
             <div class="field"><label for="photo">Lien vers la photo</label><input id="photo" name="photo" type="url" /><small>URL publique ou chemin vers une image du dépôt.</small></div>
             <div class="field full"><label for="skills">Compétences</label><textarea id="skills" name="skills" style="min-height:82px"></textarea><small>Séparez chaque compétence avec une virgule.</small></div>
             <div class="field full"><label for="projects">Projets (JSON)</label><textarea class="code" id="projects" name="projects"></textarea><small>Chaque projet contient : title, category, description, link, accent.</small></div>

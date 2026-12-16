@@ -23,6 +23,7 @@ const defaults = {
 };
 
 let data = structuredClone(defaults);
+let cvData = "";
 const loginCard = document.querySelector("#login-card");
 const adminCard = document.querySelector("#admin-card");
 const passwordInput = document.querySelector("#password");
@@ -45,6 +46,10 @@ async function loadData() {
 }
 
 function fillForm() {
+  cvData = data.cvData || "";
+  document.querySelector("#cv-status").textContent = cvData
+    ? "Un CV PDF est importé et sera inclus dans le fichier JSON téléchargé."
+    : "Choisissez un CV PDF (2 Mo maximum), ou collez un lien ci-dessous.";
   Object.keys(defaults).forEach((key) => {
     const field = form.elements[key];
     if (!field) return;
@@ -64,6 +69,7 @@ function getFormData() {
   const formData = new FormData(form);
   const result = Object.fromEntries(formData.entries());
   result.skills = result.skills.split(",").map((item) => item.trim()).filter(Boolean);
+  result.cvData = cvData;
   try {
     result.projects = JSON.parse(result.projects);
   } catch (_) {
@@ -80,6 +86,46 @@ document.querySelector("#login-button").addEventListener("click", () => {
   } else {
     loginNotice.textContent = "Mot de passe incorrect.";
   }
+});
+
+document.querySelector("#cvFile").addEventListener("change", async (event) => {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  if (file.size > 2 * 1024 * 1024) {
+    event.target.value = "";
+    saveNotice.style.color = "#b04a3d";
+    saveNotice.textContent = "Le CV doit faire 2 Mo maximum.";
+    return;
+  }
+
+  const signature = new Uint8Array(await file.slice(0, 5).arrayBuffer());
+  if (file.type !== "application/pdf" || new TextDecoder().decode(signature) !== "%PDF-") {
+    event.target.value = "";
+    saveNotice.style.color = "#b04a3d";
+    saveNotice.textContent = "Veuillez sélectionner un fichier PDF valide.";
+    return;
+  }
+
+  cvData = await new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.addEventListener("load", () => resolve(reader.result));
+    reader.addEventListener("error", () => reject(new Error("Impossible de lire le fichier PDF.")));
+    reader.readAsDataURL(file);
+  }).catch((error) => {
+    saveNotice.style.color = "#b04a3d";
+    saveNotice.textContent = error.message;
+    return "";
+  });
+  document.querySelector("#cv-status").textContent = cvData
+    ? `${file.name} est prêt et sera inclus dans le fichier JSON téléchargé.`
+    : "Choisissez un CV PDF (2 Mo maximum), ou collez un lien ci-dessous.";
+});
+
+document.querySelector("#remove-cv-button").addEventListener("click", () => {
+  cvData = "";
+  document.querySelector("#cvFile").value = "";
+  document.querySelector("#cv-status").textContent = "CV importé retiré. Le lien saisi ci-dessous pourra être utilisé.";
 });
 
 passwordInput.addEventListener("keydown", (event) => {

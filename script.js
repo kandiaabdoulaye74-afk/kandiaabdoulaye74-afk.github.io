@@ -54,8 +54,9 @@ async function applyPortfolioData() {
   document.querySelectorAll("[data-edit-link]").forEach((element) => {
     const key = element.dataset.editLink;
     const value = data[key];
+    const cvFile = key === "cvUrl" ? data.cvData : "";
 
-    if (!value) {
+    if (!value && !cvFile) {
       element.removeAttribute("href");
       element.setAttribute("aria-disabled", "true");
       return;
@@ -63,6 +64,10 @@ async function applyPortfolioData() {
 
     if (key === "email") element.href = `mailto:${value}`;
     else if (key === "phone") element.href = `tel:${value.replace(/\s/g, "")}`;
+    else if (cvFile) {
+      element.href = cvFile;
+      element.download = "CV.pdf";
+    }
     else element.href = safeHref(value);
   });
 

@@ -27,3 +27,31 @@ const observer = new IntersectionObserver(
 
 document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
 document.querySelector("#year").textContent = new Date().getFullYear();
+
+async function applyPortfolioData() {
+  let data = null;
+
+  try {
+    const stored = localStorage.getItem("portfolioAdminData");
+    if (stored) data = JSON.parse(stored);
+  } catch (_) {}
+
+  if (!data) {
+    try {
+      const response = await fetch("portfolio-data.json");
+      if (response.ok) data = await response.json();
+    } catch (_) {}
+  }
+
+  if (!data) return;
+
+  document.querySelectorAll("[data-edit]").forEach((element) => {
+    const key = element.dataset.edit;
+    if (data[key]) element.textContent = data[key];
+  });
+
+  const githubLink = document.querySelector('[data-edit-link="github"]');
+  if (githubLink && data.github) githubLink.href = data.github;
+}
+
+applyPortfolioData();
